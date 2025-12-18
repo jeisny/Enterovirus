@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>腸病毒防治衛教網 | 守護寶貝健康</title>
+    <!-- 引入 Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- 基礎設定 --- */
+        :root {
+            --primary-purple: #a589e3; /* 調淡後的紫色 */
+            --light-purple: #f8f6ff;   /* 極淡薰衣草色背景 */
+            --accent-purple: #c5b4f3;  /* 輔助淺紫 */
+            --danger-red: #ff7675;     /* 更柔和的警示紅 */
+            --warning-orange: #fab1a0;
+            --text-dark: #4b4b4b;      /* 稍微調淺的文字顏色，增加呼吸感 */
+            --text-gray: #7f8c8d;
+            --bg-white: #ffffff;
+            --bg-light: #fdfdff;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            line-height: 1.8;
+            color: var(--text-dark);
+            background-color: var(--bg-white);
+            scroll-behavior: smooth;
+        }
+
+        /* --- 導覽列 --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 1px 15px rgba(165, 137, 227, 0.1);
+            z-index: 1000;
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary-purple);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: var(--transition);
+            font-size: 0.95rem;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-purple);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-purple);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* --- Hero 區塊 --- */
+        .hero {
+            padding: 160px 5% 100px;
+            background: radial-gradient(circle at top right, var(--light-purple), #fff);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 80vh;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-purple);
+            line-height: 1.2;
+            letter-spacing: -1px;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+            color: var(--text-gray);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: var(--primary-purple);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 8px 20px rgba(165, 137, 227, 0.3);
+            transition: var(--transition);
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            background: white;
+            color: var(--primary-purple);
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            border: 2px solid var(--primary-purple);
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover, .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(165, 137, 227, 0.4);
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* --- 通用 Section --- */
+        .section {
+            padding: 100px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.4rem;
+            color: var(--primary-purple);
+            margin-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 4px;
+            background: var(--accent-purple);
+            margin: 0 auto;
+            border-radius: 10px;
+        }
+
+        /* --- 區塊 1: 疾病認識 --- */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .info-card {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+            transition: var(--transition);
+            border: 1px solid #f0f0f0;
+            cursor: pointer;
+        }
+
+        .info-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-purple);
+            box-shadow: 0 20px 50px rgba(165, 137, 227, 0.15);
+        }
+
+        .info-card h3 {
+            margin-bottom: 15px;
+            color: var(--primary-purple);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card-link {
+            display: inline-block;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: var(--primary-purple);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* --- 區塊 2: 預防措施 --- */
+        .prevention-section {
+            background-color: var(--bg-light);
+        }
+
+        .action-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .action-item {
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            transition: var(--transition);
+        }
+
+        .action-item:hover {
+            background: var(--light-purple);
+        }
+
+        .action-item .number {
+            background: var(--primary-purple);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-weight: bold;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-top: 50px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(165, 137, 227, 0.1);
+        }
+
+        th, td {
+            padding: 20px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--primary-purple);
+            color: white;
+            font-weight: 600;
+            border: none;
+        }
+
+        td {
+            border-bottom: 1px solid #f8f6ff;
+        }
+
+        /* --- 區塊 4: 重症警告 --- */
+        .danger-zone {
+            background: #fffcfc;
+            border: 2px solid var(--danger-red);
+            border-radius: 40px;
+            padding: 60px 40px;
+            margin-top: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .danger-zone::before {
+            content: '⚠️';
+            position: absolute;
+            right: -20px;
+            top: -20px;
+            font-size: 150px;
+            opacity: 0.03;
+        }
+
+        .danger-header {
+            color: var(--danger-red);
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .danger-header svg {
+            width: 70px;
+            height: 70px;
+            fill: var(--danger-red);
+            margin-bottom: 15px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .danger-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .danger-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(255, 118, 117, 0.1);
+            border-top: 5px solid var(--danger-red);
+        }
+
+        .danger-card h4 {
+            color: var(--danger-red);
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+        }
+
+        /* --- 頁尾 --- */
+        footer {
+            background: #2d3436;
+            color: white;
+            padding: 80px 5% 40px;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-purple);
+        }
+
+        .copyright {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.85rem;
+            color: #7f8c8d;
+        }
+
+        /* --- 響應式 --- */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 120px;
+            }
+            .nav-links { display: none; }
+            .hero-content h1 { font-size: 2.2rem; }
+            .cta-buttons { justify-content: center; }
+            .danger-zone { padding: 40px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 導覽列 -->
+    <nav>
+        <div class="logo">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,16.5L6.5,12L7.91,10.59L11,13.67L16.09,8.58L17.5,10L11,16.5Z"/></svg>
+            腸病毒防治資訊網
+        </div>
+        <ul class="nav-links">
+            <li><a href="#intro">疾病認識</a></li>
+            <li><a href="#prevent">預防措施</a></li>
+            <li><a href="#care">居家照護</a></li>
+            <li><a href="#warning">重症警訊</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero 區塊 -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>關懷寶貝健康，<br>遠離腸病毒威脅。</h1>
+            <p>透過簡單的衛教知識，我們能一起為孩子建立最強的健康屏障。生病不上學，保護自己也保護他人。</p>
+            <div class="cta-buttons">
+                <a href="#warning" class="btn-primary">立即查看重症警訊</a>
+                <a href="#prevent" class="btn-secondary">學習正確洗手</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <!-- 薰衣草紫扁平插圖 -->
+            <svg viewBox="0 0 400 300" width="100%" max-width="400">
+                <defs>
+                    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:var(--light-purple);stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#fff;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                <circle cx="200" cy="150" r="110" fill="url(#grad1)" />
+                <path d="M160,150 Q200,80 240,150 T320,150" stroke="var(--primary-purple)" stroke-width="3" fill="none" opacity="0.3" />
+                <rect x="180" y="110" width="45" height="85" rx="8" fill="white" stroke="var(--primary-purple)" stroke-width="2"/>
+                <circle cx="202" cy="130" r="5" fill="var(--accent-purple)"/>
+                <path d="M190,165 L215,165" stroke="var(--primary-purple)" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- 1. 疾病認識 -->
+    <section class="section" id="intro">
+        <div class="section-title">
+            <h2>疾病認識與傳染途徑</h2>
+            <p>科學防治的第一步，從了解病毒開始</p>
+        </div>
+        <div class="grid-container">
+            <div class="info-card" onclick="location.href='#care'">
+                <h3>什麼是腸病毒？ 🧬</h3>
+                <p>這是一群病毒的總稱，傳染力極強。<strong>A71 型</strong> 最容易引起嚴重併發症，家長需多加留意。</p>
+                <span class="card-link">了解更多照顧守則 &rarr;</span>
+            </div>
+            <div class="info-card">
+                <h3>三大傳染途徑 🤝</h3>
+                <p>主要透過 <strong>糞口、飛沫、接觸</strong> 傳染。病人咳嗽或接觸過的玩具，都可能是媒介。</p>
+                <span class="card-link">查看環境消毒法 &rarr;</span>
+            </div>
+            <div class="info-card">
+                <h3>黃金關鍵期 ⏰</h3>
+                <p>發病後一週內傳染力最強。雖然症狀消失，病毒仍會從糞便排出長達 8-12 週，不可掉以輕心。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. 預防措施 -->
+    <section class="section prevention-section" id="prevent">
+        <div class="section-title">
+            <h2>預防措施：預防勝於治療</h2>
+            <p>勤洗手、勤消毒，守護家人的第一道防線</p>
+        </div>
+        <div class="action-list">
+            <div class="action-item">
+                <div class="number">1</div>
+                <div>
+                    <strong>正確洗手 5 步驟</strong><br>「濕、搓、沖、捧、擦」，注意指縫與手腕。
+                </div>
+            </div>
+            <div class="action-item">
+                <div class="number">2</div>
+                <div>
+                    <strong>大人返家先更衣</strong><br>接觸幼兒前，務必洗手並換上乾淨衣服。
+                </div>
+            </div>
+            <div class="action-item">
+                <div class="number">3</div>
+                <div>
+                    <strong>環境定期消毒</strong><br>注意！酒精對腸病毒無效，請使用稀釋漂白水。
+                </div>
+            </div>
+            <div class="action-item">
+                <div class="number">4</div>
+                <div>
+                    <strong>不去擁擠場所</strong><br>流行期避免帶幼童前往密閉空氣不流通處。
+                </div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <h4 style="margin: 40px 0 20px; color: var(--primary-purple); text-align: center;">漂白水稀釋簡易對照表</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>消毒範圍</th>
+                        <th>漂白水濃度</th>
+                        <th>調配方式 (10公升清水)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>一般環境 (地板、玩具)</td>
+                        <td>500ppm</td>
+                        <td>100 c.c. (約 5 湯匙)</td>
+                    </tr>
+                    <tr>
+                        <td>分泌物/嘔吐物處理</td>
+                        <td>1000ppm</td>
+                        <td>200 c.c. (約 10 湯匙)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- 3. 居家照護 -->
+    <section class="section" id="care">
+        <div class="section-title">
+            <h2>居家照護守則</h2>
+            <p>給寶貝最細心的照顧，加速健康恢復</p>
+        </div>
+        <div class="grid-container">
+            <div class="info-card">
+                <h3>柔軟飲食 🍦</h3>
+                <p>口腔潰瘍會導致疼痛，建議選擇<strong>涼爽、清淡、柔軟</strong>的食物（如冷粥、豆花、果汁）。</p>
+            </div>
+            <div class="info-card">
+                <h3>充分休息 🏠</h3>
+                <p>經診斷感染後，建議在家休息<strong>至少 7 天</strong>，直至退燒且症狀緩解，避免校園擴大感染。</p>
+            </div>
+            <div class="info-card">
+                <h3>落實隔離 😷</h3>
+                <p>病童應避免與家中其他幼兒接觸，不共用餐具、不共享食物，維護室內空氣流通。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 重症警訊 -->
+    <section class="section" id="warning">
+        <div class="danger-zone">
+            <div class="danger-header">
+                <svg viewBox="0 0 24 24"><path d="M13,14H11V10H13M13,18H11V16H13M1,21H23L12,2L1,21Z"/></svg>
+                <h2>重症前兆：立即送醫！</h2>
+                <p>發病後 7 天內是關鍵期。若出現以下任一症狀，請立即前往大醫院就診。</p>
+            </div>
+            <div class="danger-grid">
+                <div class="danger-card">
+                    <h4>持續嗜睡 💤</h4>
+                    <p>意識不清、眼神呆滯、手腳無力，沒發燒時也看起來非常倦怠。</p>
+                </div>
+                <div class="danger-card">
+                    <h4>肌躍型抽搐 😵</h4>
+                    <p>無故出現像被驚嚇到的全身性肌肉收縮，發作頻繁或清醒時發生。</p>
+                </div>
+                <div class="danger-card">
+                    <h4>持續嘔吐 🤮</h4>
+                    <p>次數多，且單純嘔吐而沒有腹瀉症狀，請家長務必警覺。</p>
+                </div>
+                <div class="danger-card">
+                    <h4>心跳呼吸急促 💓</h4>
+                    <p>安靜且無發燒時，心跳每分鐘超過 120 次。臉色蒼白或冒冷汗。</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="https://www.cdc.gov.tw" target="_blank" class="btn-primary" style="background: var(--danger-red); box-shadow: 0 8px 20px rgba(255, 118, 117, 0.3);">查詢鄰近指定醫院</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer>
+        <div class="logo" style="justify-content: center; margin-bottom: 20px; color: white;">
+            腸病毒防治資訊網
+        </div>
+        <p>每一位孩子的笑容，都值得我們共同守護。</p>
+        
+        <div class="footer-links">
+            <a href="https://www.cdc.gov.tw" target="_blank">疾管署官網</a>
+            <a href="#">常見問題 FAQ</a>
+            <a href="#">下載衛教手冊</a>
+            <a href="#" onclick="alert('連結已複製，快分享給親友吧！')">分享此資訊</a>
+        </div>
+
+        <p style="font-size: 0.8rem; color: #7f8c8d; margin-top: 20px;">
+            本資訊由衛生福利部疾病管制署提供參考。<br>
+            醫療相關問題請務必諮詢專業小兒科醫師。
+        </p>
+
+        <div class="copyright">
+            &copy; 2024 專業衛教設計團隊. 薰衣草淡紫互動版.
+        </div>
+    </footer>
+
+</body>
+</html>
